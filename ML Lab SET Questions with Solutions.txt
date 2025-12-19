@@ -1,0 +1,202 @@
+1. Question 1 
+A) Implement Ridge and Lasso Regression on the given dataset and compare their performance using Mean
+Squared Error (MSE). Analyze the effect of regularization on model coefficients.
+B) Implement Linear Regression to predict salary based on years of experience.
+
+A)Ridge vs Lasso
+
+import pandas as pd
+from sklearn.linear_model import Ridge, Lasso
+from sklearn.metrics import mean_squared_error
+
+# Load dataset
+data = pd.read_csv("house_price.csv")
+
+# Input and output
+X = data[['Size']]
+y = data['Price']
+
+# Ridge Regression
+ridge = Ridge(alpha=1.0)
+ridge.fit(X, y)
+ridge_pred = ridge.predict(X)
+
+# Lasso Regression
+lasso = Lasso(alpha=1.0)
+lasso.fit(X, y)
+lasso_pred = lasso.predict(X)
+
+# Error calculation
+ridge_mse = mean_squared_error(y, ridge_pred)
+lasso_mse = mean_squared_error(y, lasso_pred)
+
+print("Ridge MSE:", ridge_mse)
+print("Lasso MSE:", lasso_mse)
+
+print("Ridge Coefficient:", ridge.coef_)
+print("Lasso Coefficient:", lasso.coef_)
+
+
+B) Linear Regression
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+# Load dataset
+data = pd.read_csv("salary_data.csv")
+
+# Input and output
+X = data[['Experience']]
+y = data['Salary']
+
+# Create and train model
+model = LinearRegression()
+model.fit(X, y)
+
+# Prediction
+experience = [[5]]
+predicted_salary = model.predict(experience)
+
+print("Predicted Salary for 5 years experience:", predicted_salary[0])
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 2 
+A) Implement Bayesian Decision Theory to classify a student as Pass or Fail using prior, likelihood, and posterior
+probabilities.
+B) Implement Logistic Regression for binary classification.
+
+2. A) Bayesian Decision Theory
+
+import pandas as pd
+import numpy as np
+from scipy.stats import norm
+
+# Load dataset
+data = pd.read_csv("bayes_data.csv")
+
+# Separate classes
+pass_data = data[data['Result'] == 'Pass']['Hours_Studied']
+fail_data = data[data['Result'] == 'Fail']['Hours_Studied']
+
+# Prior probabilities
+p_pass = len(pass_data) / len(data)
+p_fail = len(fail_data) / len(data)
+
+# Mean and standard deviation
+pass_mean, pass_std = pass_data.mean(), pass_data.std()
+fail_mean, fail_std = fail_data.mean(), fail_data.std()
+
+# Input value
+x = 4
+
+# Likelihoods
+likelihood_pass = norm.pdf(x, pass_mean, pass_std)
+likelihood_fail = norm.pdf(x, fail_mean, fail_std)
+
+# Posterior probabilities
+posterior_pass = likelihood_pass * p_pass
+posterior_fail = likelihood_fail * p_fail
+
+print("Posterior Probability of Pass:", posterior_pass)
+print("Posterior Probability of Fail:", posterior_fail)
+
+# Decision
+if posterior_pass > posterior_fail:
+    print("Predicted Result: PASS")
+else:
+    print("Predicted Result: FAIL")
+
+
+B) Logistic Regression
+
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+
+# Load dataset
+data = pd.read_csv("student_result.csv")
+
+# Input and output
+X = data[['Hours_Studied']]
+y = data['Pass']
+
+# Create and train model
+model = LogisticRegression()
+model.fit(X, y)
+
+# Prediction
+hours = [[3]]
+result = model.predict(hours)
+
+if result[0] == 1:
+    print("Student will PASS")
+else:
+    print("Student will FAIL")
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Question 3  
+
+A)Implement a Decision Tree Classifier on the given dataset, compute accuracy, and visualize the decision tree.
+
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# Load dataset
+data = pd.read_csv("exam_result.csv")
+
+# Input and output
+X = data[['Hours_Studied', 'Attendance']]
+y = data['Result']
+
+# Train Decision Tree
+dt = DecisionTreeClassifier(criterion='gini')
+dt.fit(X, y)
+
+# Prediction
+y_pred = dt.predict(X)
+
+# Accuracy
+accuracy = accuracy_score(y, y_pred)
+print("Decision Tree Accuracy:", accuracy)
+
+/////Visualize Decision Tree
+
+from sklearn.tree import plot_tree
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(10,6))
+plot_tree(dt,
+          feature_names=['Hours_Studied', 'Attendance'],
+          class_names=['Fail', 'Pass'],
+          filled=True)
+plt.show()
+
+B)Implement a Random Forest Classifier and compare its performance with the Decision Tree classifier. 
+
+
+from sklearn.ensemble import RandomForestClassifier
+
+# Train Random Forest
+rf = RandomForestClassifier(n_estimators=10, random_state=0)
+rf.fit(X, y)
+
+# Prediction
+rf_pred = rf.predict(X)
+
+# Accuracy
+rf_accuracy = accuracy_score(y, rf_pred)
+print("Random Forest Accuracy:", rf_accuracy)
+
+//Performance Comparison
+
+print("Decision Tree Accuracy:", accuracy)
+print("Random Forest Accuracy:", rf_accuracy)
+
+
+
+
